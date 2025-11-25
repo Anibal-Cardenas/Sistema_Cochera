@@ -1,0 +1,73 @@
+:root {
+    --bs-primary: #5a6c7d; /* Soft blue-grey */
+    --bs-secondary: #95a5a6; /* Light grey */
+    --bs-success: #52b788; /* Soft green */
+    --bs-danger: #d97076; /* Soft red */
+    --bs-info: #74a0db; /* Soft blue */
+    --bs-warning: #e9b44c; /* Soft orange */
+    --bs-light: #f4f6f7; /* Very light grey */
+    --bs-dark: #495057; /* Muted dark grey */
+}
+
+/* Override Bootstrap's default color variables */
+.btn {
+    transition: all 0.3s ease-in-out; /* Smooth transitions for all buttons */
+}
+
+.btn-primary {
+    --bs-btn-bg: var(--bs-primary);
+    --bs-btn-border-color: var(--bs-primary);
+    --bs-btn-hover-bg: #4a5a6b; /* Slightly darker for hover */
+    --bs-btn-hover-border-color: #4a5a6b;
+    --bs-btn-active-bg: #3a4a5b; /* Darker for active */
+    --bs-btn-active-border-color: #3a4a5b;
+    color: white;
+}
+
+.btn-secondary {
+    --bs-btn-bg: var(--bs-secondary);
+    --bs-btn-border-color: var(--bs-secondary);
+    --bs-btn-hover-bg: #7f8c8d; /* Slightly darker for hover */
+    --bs-btn-hover-border-color: #7f8c8d;
+    --bs-btn-active-bg: #6c7a7b; /* Darker for active */
+    --bs-btn-active-border-color: #6c7a7b;
+    color: white;
+}
+
+.btn-success {
+    --bs-btn-bg: var(--bs-success);
+    --bs-btn-border-color: var(--bs-success);
+    --bs-btn-hover-bg: #469d75; /* Slightly darker for hover */
+    --bs-btn-hover-border-color: #469d75;
+    --bs-btn-active-bg: #3a8862; /* Darker for active */
+    --bs-btn-active-border-color: #3a8862;
+    color: white;
+}
+
+.btn-danger {
+    --bs-btn-bg: var(--bs-danger);
+    --bs-btn-border-color: var(--bs-danger);
+    --bs-btn-hover-bg: #c85d63; /* Slightly darker for hover */
+    --bs-btn-hover-border-color: #c85d63;
+    --bs-btn-active-bg: #b74a50; /* Darker for active */
+    --bs-btn-active-border-color: #b74a50;
+    color: white;
+}
+
+.bg-primary {
+    background-color: var(--bs-primary) !important;
+}
+
+.text-primary {
+    color: var(--bs-primary) !important;
+}
+
+.navbar-dark .navbar-nav .nav-link {
+    color: var(--bs-light);
+}
+
+.navbar-dark .navbar-brand {
+    color: var(--bs-light);
+}
+
+/* Add more overrides as needed for other Bootstrap components */

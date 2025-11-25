@@ -1,0 +1,649 @@
+/* ========================================
+   MODERN RESPONSIVE STYLES
+   ======================================== */
+
+/* Custom Properties */
+:root {
+    --transition-speed: 0.3s;
+    --border-radius: 0.5rem;
+    --box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+    --box-shadow-lg: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+}
+
+/* ========================================
+   GENERAL LAYOUT
+   ======================================== */
+
+body {
+    font-size: 0.95rem;
+    background-color: #f8f9fa;
+}
+
+.container-fluid {
+    padding-left: 1rem;
+    padding-right: 1rem;
+}
+
+.container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+}
+
+@media (min-width: 768px) {
+    .container-fluid, .container {
+        padding-left: 2rem;
+        padding-right: 2rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .container, .container-fluid {
+        padding-left: 0.75rem;
+        padding-right: 0.75rem;
+    }
+    
+    body {
+        font-size: 0.875rem;
+    }
+}
+
+/* Page Titles */
+h1 {
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: var(--bs-dark);
+    margin-bottom: 1.5rem;
+}
+
+h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+@media (max-width: 576px) {
+    h1 {
+        font-size: 1.35rem;
+        margin-bottom: 1rem;
+    }
+    
+    h2 {
+        font-size: 1.25rem;
+    }
+    
+    h3 {
+        font-size: 1.1rem;
+    }
+}
+
+/* ========================================
+   CARDS
+   ======================================== */
+
+.card {
+    border: none;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    margin-bottom: 1.5rem;
+    transition: box-shadow var(--transition-speed);
+}
+
+.card:hover {
+    box-shadow: var(--box-shadow-lg);
+}
+
+.card-header {
+    background-color: #fff;
+    border-bottom: 2px solid var(--bs-primary);
+    padding: 1rem 1.25rem;
+    font-weight: 600;
+}
+
+@media (max-width: 576px) {
+    .card-header {
+        padding: 0.75rem 1rem;
+        font-size: 0.9rem;
+    }
+    
+    .card-body {
+        padding: 1rem;
+    }
+}
+
+/* ========================================
+   BUTTONS
+   ======================================== */
+
+.btn {
+    border-radius: var(--border-radius);
+    padding: 0.625rem 1.25rem;
+    font-weight: 500;
+    transition: all var(--transition-speed);
+    font-size: 0.9375rem;
+}
+
+.btn-sm {
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+}
+
+.btn-lg {
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+}
+
+@media (max-width: 576px) {
+    .btn {
+        font-size: 0.875rem;
+        padding: 0.625rem 1rem;
+    }
+    
+    .btn-sm {
+        padding: 0.5rem 0.875rem;
+        font-size: 0.8125rem;
+    }
+    
+    .btn i {
+        font-size: 1rem;
+    }
+    
+    /* Make action buttons icon-only on mobile */
+    .btn-sm span.d-none-mobile {
+        display: none !important;
+    }
+}
+
+/* Button Groups for Mobile */
+.btn-group-mobile {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+@media (max-width: 576px) {
+    .btn-group-mobile .btn {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+    
+    .btn-group {
+        display: flex;
+        gap: 0.25rem;
+    }
+    
+    .btn-group .btn {
+        padding: 0.5rem 0.75rem;
+    }
+}
+
+/* ========================================
+   TABLES - RESPONSIVE
+   ======================================== */
+
+.table-responsive {
+    border-radius: var(--border-radius);
+    margin-bottom: 0;
+}
+
+.table {
+    margin-bottom: 0;
+}
+
+.table thead th {
+    background-color: #f8f9fa;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.5px;
+    border-bottom: 2px solid var(--bs-primary);
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+.table tbody tr {
+    transition: background-color var(--transition-speed);
+}
+
+.table tbody tr:hover {
+    background-color: #f8f9fa;
+}
+
+/* Mobile Table Styles */
+@media (max-width: 768px) {
+    .table-responsive {
+        border: none;
+        font-size: 0.85rem;
+    }
+    
+    .table thead th {
+        font-size: 0.7rem;
+        padding: 0.5rem 0.25rem;
+    }
+    
+    .table tbody td {
+        padding: 0.5rem 0.25rem;
+        word-break: break-word;
+    }
+    
+    /* Stack action buttons vertically */
+    .table .btn-group {
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+    
+    .table .btn-group .btn {
+        width: 100%;
+        font-size: 0.75rem;
+        padding: 0.25rem 0.5rem;
+    }
+    
+    /* Hide table on mobile and show cards instead */
+    .table-mobile-cards {
+        display: none;
+    }
+    
+    .mobile-card-view {
+        display: block !important;
+    }
+    
+    .mobile-card {
+        background: white;
+        border-radius: var(--border-radius);
+        padding: 1rem;
+        margin-bottom: 1rem;
+        box-shadow: var(--box-shadow);
+        border-left: 4px solid var(--bs-primary);
+    }
+    
+    .mobile-card-header {
+        font-weight: 600;
+        font-size: 1rem;
+        margin-bottom: 0.75rem;
+        color: var(--bs-primary);
+    }
+    
+    .mobile-card-body {
+        display: grid;
+        gap: 0.5rem;
+        font-size: 0.9rem;
+    }
+    
+    .mobile-card-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 0.25rem 0;
+        border-bottom: 1px solid #f0f0f0;
+    }
+    
+    .mobile-card-row:last-child {
+        border-bottom: none;
+    }
+    
+    .mobile-card-label {
+        font-weight: 600;
+        color: #6c757d;
+        font-size: 0.85rem;
+    }
+    
+    .mobile-card-value {
+        text-align: right;
+        color: #212529;
+    }
+    
+    .mobile-card-actions {
+        display: flex;
+        gap: 0.5rem;
+        margin-top: 0.75rem;
+        padding-top: 0.75rem;
+        border-top: 1px solid #e9ecef;
+        flex-wrap: wrap;
+    }
+    
+    .mobile-card-actions .btn {
+        flex: 1 1 calc(50% - 0.25rem);
+        min-width: 0;
+        padding: 0.625rem 0.75rem;
+        font-size: 0.875rem;
+    }
+    
+    .mobile-card-actions .btn i {
+        font-size: 1rem;
+    }
+}
+
+@media (min-width: 769px) {
+    .mobile-card-view {
+        display: none !important;
+    }
+}
+
+/* Compact table for tablets */
+@media (min-width: 577px) and (max-width: 992px) {
+    .table {
+        font-size: 0.85rem;
+    }
+    
+    .table thead th,
+    .table tbody td {
+        padding: 0.5rem;
+    }
+}
+
+/* ========================================
+   FORMS - RESPONSIVE
+   ======================================== */
+
+.form-label {
+    font-weight: 600;
+    color: #495057;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.form-control,
+.form-select {
+    border-radius: var(--border-radius);
+    border: 1px solid #ced4da;
+    padding: 0.625rem 0.75rem;
+    transition: border-color var(--transition-speed), box-shadow var(--transition-speed);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--bs-primary);
+    box-shadow: 0 0 0 0.2rem rgba(74, 74, 74, 0.25);
+}
+
+/* Form Grid Responsive */
+.row.mb-3 {
+    margin-bottom: 1rem !important;
+}
+
+@media (max-width: 768px) {
+    .row [class*="col-md-"] {
+        margin-bottom: 0.75rem;
+    }
+    
+    .row [class*="col-md-"]:last-child {
+        margin-bottom: 0;
+    }
+    
+    .form-control,
+    .form-select {
+        font-size: 0.875rem;
+        padding: 0.5rem 0.75rem;
+    }
+    
+    .form-control-lg {
+        font-size: 1rem;
+        padding: 0.625rem 0.875rem;
+    }
+    
+    .form-label {
+        font-size: 0.875rem;
+    }
+    
+    .input-group-text {
+        font-size: 0.875rem;
+        padding: 0.5rem 0.75rem;
+    }
+}
+
+/* ========================================
+   ALERTS - RESPONSIVE
+   ======================================== */
+
+.alert {
+    border-radius: var(--border-radius);
+}
+
+@media (max-width: 576px) {
+    .alert {
+        padding: 0.75rem 1rem;
+        font-size: 0.875rem;
+    }
+    
+    .alert-heading {
+        font-size: 0.95rem !important;
+    }
+    
+    .alert i.bi {
+        font-size: 1rem;
+    }
+}
+
+/* ========================================
+   BADGES
+   ======================================== */
+
+.badge {
+    padding: 0.375rem 0.75rem;
+    font-weight: 500;
+    border-radius: 0.375rem;
+    font-size: 0.85rem;
+}
+
+@media (max-width: 576px) {
+    .badge {
+        font-size: 0.75rem;
+        padding: 0.25rem 0.5rem;
+    }
+    
+    .badge.fs-3, .badge.fs-4 {
+        font-size: 1rem !important;
+    }
+}
+
+/* ========================================
+   DISPLAY SIZES - RESPONSIVE
+   ======================================== */
+
+@media (max-width: 576px) {
+    .display-1, .display-2, .display-3 {
+        font-size: 2.5rem !important;
+    }
+    
+    .display-4, .display-5, .display-6 {
+        font-size: 2rem !important;
+    }
+    
+    .lead {
+        font-size: 1rem;
+    }
+    
+    /* Icon sizes */
+    .bi {
+        vertical-align: middle;
+    }
+    
+    i.bi[style*="font-size: 4rem"],
+    i.bi[style*="font-size: 3rem"] {
+        font-size: 2rem !important;
+    }
+    
+    i.bi[style*="font-size: 2rem"] {
+        font-size: 1.5rem !important;
+    }
+}
+
+/* ========================================
+   NAVIGATION
+   ======================================== */
+
+.navbar {
+    padding: 0.5rem 1rem;
+}
+
+.navbar-brand {
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+@media (max-width: 992px) {
+    .navbar-collapse {
+        margin-top: 1rem;
+        padding: 1rem 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .navbar-nav {
+        gap: 0.5rem;
+    }
+    
+    .navbar-nav .nav-link {
+        padding: 0.75rem 1rem;
+        border-radius: var(--border-radius);
+        transition: background-color var(--transition-speed);
+    }
+    
+    .navbar-nav .nav-link:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+    }
+}
+
+@media (max-width: 576px) {
+    .navbar {
+        padding: 0.5rem;
+    }
+    
+    .navbar-brand {
+        font-size: 1rem;
+    }
+}
+
+/* ========================================
+   UTILITIES
+   ======================================== */
+
+/* Spacing utilities for mobile */
+@media (max-width: 576px) {
+    .my-4, .mt-4 {
+        margin-top: 1.5rem !important;
+    }
+    
+    .my-4, .mb-4 {
+        margin-bottom: 1.5rem !important;
+    }
+    
+    .py-3 {
+        padding-top: 1rem !important;
+        padding-bottom: 1rem !important;
+    }
+    
+    .py-5 {
+        padding-top: 2rem !important;
+        padding-bottom: 2rem !important;
+    }
+    
+    .p-3 {
+        padding: 1rem !important;
+    }
+}
+
+/* Text utilities */
+.text-truncate-mobile {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+@media (max-width: 576px) {
+    .text-sm-center {
+        text-align: center !important;
+    }
+    
+    .text-sm-start {
+        text-align: left !important;
+    }
+    
+    /* Reduce icon sizes for mobile */
+    .card-body i.bi {
+        font-size: inherit;
+    }
+}
+
+/* Flex utilities */
+@media (max-width: 576px) {
+    .d-flex.gap-2,
+    .d-flex.gap-3 {
+        gap: 0.5rem !important;
+    }
+    
+    .d-flex.justify-content-between {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+}
+
+/* Grid spacing */
+.row.g-3 {
+    --bs-gutter-x: 1rem;
+    --bs-gutter-y: 1rem;
+}
+
+@media (max-width: 576px) {
+    .row.g-3 {
+        --bs-gutter-x: 0.75rem;
+        --bs-gutter-y: 0.75rem;
+    }
+}
+@media (max-width: 576px) {
+    .d-flex.justify-content-between {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+    
+    .d-flex.justify-content-between > * {
+        width: 100%;
+    }
+}
+
+/* Loading State */
+.spinner-border-sm {
+    width: 1rem;
+    height: 1rem;
+    border-width: 0.15em;
+}
+
+/* Alert Improvements */
+.alert {
+    border-radius: var(--border-radius);
+    border: none;
+    border-left: 4px solid;
+}
+
+.alert-success {
+    border-left-color: var(--bs-success);
+    background-color: #d1e7dd;
+}
+
+.alert-danger {
+    border-left-color: var(--bs-danger);
+    background-color: #f8d7da;
+}
+
+.alert-info {
+    border-left-color: var(--bs-info);
+    background-color: #cfe2ff;
+}
+
+/* ========================================
+   PRINT STYLES
+   ======================================== */
+
+@media print {
+    .navbar,
+    .btn,
+    footer {
+        display: none !important;
+    }
+    
+    .card {
+        box-shadow: none !important;
+        border: 1px solid #dee2e6 !important;
+    }
+}
